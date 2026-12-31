@@ -1,0 +1,7 @@
+food, 12.50
+transport, 5.00
+coffee, 4.50
+transport, bad_value
+
+
+

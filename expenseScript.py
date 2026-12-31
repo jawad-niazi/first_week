@@ -1,22 +1,25 @@
-total=0
-byCategory={}
+def calculate_expense(filename):
 
-with open("data.txt","r") as file:
-    for line in file:
-        line=line.strip()
-        if not line :
-            continue 
+    total=0
+    byCategory={}
 
-        parts=line.split(",") 
-        category=parts[0].strip()
-        try:
-            amount=float(parts[1].strip())
-        except ValueError:
-            print("wrong value here:"+line)
-            continue
-        total += amount
-        byCategory[category]=byCategory.get(category,0) + amount
+    with open(filename,"r") as file:
+        for line in file:
+            line=line.strip()
+            if not line :
+                continue 
 
-print(total)
-print(byCategory)
-        
+            parts=line.split(",") 
+            category=parts[0].strip()
+            try:
+                amount=float(parts[1].strip())
+            except ValueError:
+                print("wrong value here:"+line)
+                continue
+            total += amount
+            byCategory[category]=byCategory.get(category,0) + amount
+
+    print(total)
+    print(byCategory)
+            
+calculate_expense("data.txt")            
